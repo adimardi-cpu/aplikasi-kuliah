@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Kuliah Pertukaran Informasi Kesehatan | Apikes Iris</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #fff;
+      padding: 1.25rem 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+    .badge-campus {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+      flex: 1;
+    }
+    .section { display: none; animation: fadeIn 0.22s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .stat-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 1.75rem; font-weight: 800; color: var(--primary); margin-top: 0.2rem; }
+
+    h2 { font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--text); }
+    h3 { font-size: 1.05rem; margin: 1rem 0 0.5rem; color: var(--primary-dark); }
+    p { margin-bottom: 0.75rem; color: #1e293b; }
+    ul, ol { padding-left: 1.35rem; margin-bottom: 0.85rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 0.5rem 0 0.35rem;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 0.75rem 0 1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 700; color: var(--primary-dark); }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88em;
+    }
+
+    .callout {
+      background: #f0fdfa;
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.92); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.84rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
+
+    /* Material tags */
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tag-done { background: var(--success-bg); color: var(--success); }
+    .tag-pending { background: var(--warning-bg); color: var(--warning); }
+    .tag-info { background: #e0f2fe; color: #0369a1; }
+
+    /* Accordion / Worked examples */
+    .example-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+    .example-step.open { display: block; }
+
+    /* Quiz UI */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.6rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: #f8fafc; }
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .review-item {
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border);
+    }
+    .review-item.correct { background: #f0fdf4; border-color: #bbf7d0; }
+    .review-item.wrong { background: #fef2f2; border-color: #fecaca; }
+
+    /* Forms */
+    .form-group { margin-bottom: 0.95rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 { font-size: 1.1rem; }
+      .card { padding: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Ruang Kuliah Pertukaran Informasi Kesehatan</h1>
+        <p>Media Pembelajaran Mandiri & Evaluasi Interaktif</p>
+      </div>
+      <div class="badge-campus">Mahasiswa Apikes Iris</div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="showTab('beranda', this)">Beranda</button>
+      <button class="nav-btn" onclick="showTab('materi', this)">Materi Belajar</button>
+      <button class="nav-btn" onclick="showTab('contoh', this)">Contoh Soal</button>
+      <button class="nav-btn" onclick="showTab('kuis', this)">Evaluasi (50 Soal)</button>
+      <button class="nav-btn" onclick="showTab('tambah', this)">Tambah Materi</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="beranda" class="section active">
+      <div class="card">
+        <h2>Selamat Datang di Ruang Kuliah Pertukaran Informasi Kesehatan</h2>
+        <p>Aplikasi ini dirancang khusus bagi <strong>Mahasiswa Apikes Iris</strong> untuk belajar mandiri mengenai dasar jaringan komputer dalam pertukaran informasi kesehatan. Seluruh progres belajar, status materi, riwayat nilai, dan daftar soal yang perlu diulang tersimpan otomatis pada perangkat Anda (<em>localStorage</em>) tanpa memerlukan API Key atau koneksi AI.</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="overallProgressBar"></div>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted);" id="overallProgressText">Progres Belajar: 0%</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-label">Materi Selesai</div>
+          <div class="stat-value" id="statMateri">0 / 2</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Evaluasi Dikerjakan</div>
+          <div class="stat-value" id="statKuis">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Rata-rata Nilai</div>
+          <div class="stat-value" id="statAvg">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Soal Salah Tersimpan</div>
+          <div class="stat-value" id="statWrong">0</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h3>Aksi Cepat</h3>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="goTab('materi')">Mulai Baca Materi</button>
+          <button class="btn btn-accent" onclick="goTab('kuis')">Mulai Evaluasi</button>
+          <button class="btn btn-outline" id="btnRetryWrongHome" onclick="startRetryWrongQuiz()">Ulangi Soal Salah</button>
+          <button class="btn btn-outline" style="color:var(--danger); border-color:var(--danger);" onclick="resetAllProgress()">Reset Progres</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Riwayat Nilai Evaluasi Terbaru</h3>
+        <div id="historyContainer">
+          <p style="color:var(--muted); font-size:0.9rem;">Belum ada riwayat evaluasi. Silakan kerjakan latihan pada tab Evaluasi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERI BELAJAR -->
+    <section id="materi" class="section">
+      <div class="card">
+        <h2>Daftar Materi Pembelajaran</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Pilih materi di bawah ini untuk mempelajari konsep secara mandiri. Klik tombol <strong>Tandai Selesai</strong> jika sudah memahami materi.</p>
+        <div id="materiList"></div>
+      </div>
+      <div id="materiViewer"></div>
+    </section>
+
+    <!-- CONTOH SOAL -->
+    <section id="contoh" class="section">
+      <div class="card">
+        <h2>Contoh Soal & Pembahasan Bertahap</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Pelajari alur berpikir penyelesaian kasus jaringan kesehatan secara bertahap sebelum mengerjakan evaluasi.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-info">Materi 1 • File & Resource Sharing</span>
+        <h3>Contoh 1: Konflik Hak Akses Share dan NTFS</h3>
+        <p>Di ruang pendaftaran klinik, komputer server membagikan folder <code>\192.168.1.10\DataPasien</code>. Administrator mengatur <strong>Share Permission</strong> untuk staf menjadi <em>Full Control</em>, namun <strong>NTFS Permission</strong> hanya diatur <em>Read</em>. Saat staf membuka folder tersebut dari komputer lain di jaringan, hak akses apakah yang berlaku?</p>
+        <button class="btn btn-outline btn-sm" onclick="toggleExample('ex1')">Tampilkan / Sembunyikan Pembahasan Bertahap</button>
+        <div id="ex1" class="example-step">
+          <ol>
+            <li><strong>Identifikasi jenis akses:</strong> Staf mengakses folder melalui jaringan (bukan login langsung di komputer server).</li>
+            <li><strong>Bandingkan dua aturan:</strong> Share Permission = <em>Full Control</em>, NTFS Permission = <em>Read</em>.</li>
+            <li><strong>Terapkan prinsip kombinasi Windows:</strong> Untuk akses jaringan, sistem selalu memilih aturan yang <em>paling ketat</em> (most restrictive).</li>
+            <li><strong>Kesimpulan:</strong> Staf hanya memperoleh hak akses <strong>Read</strong> (melihat dan menyalin berkas, tidak dapat mengubah atau menghapus).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-info">Materi 2 • Alamat Jaringan & Uji Konektivitas</span>
+        <h3>Contoh 2: Analisis Hasil Uji Konektivitas</h3>
+        <p>Seorang petugas rekam medis tidak dapat membuka portal web BPJS Kesehatan. Saat dilakukan pengujian melalui Command Prompt:</p>
+        <ul>
+          <li><code>ping 127.0.0.1</code> → Reply</li>
+          <li><code>ping 192.168.1.1</code> (Default Gateway) → Reply</li>
+          <li><code>ping 8.8.8.8</code> → Reply</li>
+          <li><code>ping bpjs-kesehatan.go.id</code> → Ping request could not find host</li>
+        </ul>
+        <p>Bagian konfigurasi jaringan manakah yang paling mungkin mengalami gangguan?</p>
+        <button class="btn btn-outline btn-sm" onclick="toggleExample('ex2')">Tampilkan / Sembunyikan Pembahasan Bertahap</button>
+        <div id="ex2" class="example-step">
+          <ol>
+            <li><strong>Uji loopback (127.0.0.1) berhasil:</strong> Protokol TCP/IP dan kartu jaringan (NIC) lokal berfungsi normal.</li>
+            <li><strong>Uji gateway (192.168.1.1) berhasil:</strong> Koneksi fisik ke router/switch jaringan lokal berjalan baik.</li>
+            <li><strong>Uji IP publik (8.8.8.8) berhasil:</strong> Perangkat sudah terhubung ke internet.</li>
+            <li><strong>Uji nama domain gagal:</strong> Sistem gagal menerjemahkan nama domain ke alamat IP.</li>
+            <li><strong>Kesimpulan:</strong> Masalah berada pada konfigurasi <strong>DNS Server</strong> pada perangkat atau jaringan.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVALUASI / KUIS -->
+    <section id="kuis" class="section">
+      <div id="quizSetup" class="card">
+        <h2>Evaluasi Pembelajaran (Bank Soal: 50 Nomor)</h2>
+        <p>Soal dan urutan pilihan jawaban diacak otomatis setiap sesi. Pilihan jawaban dirancang proporsional agar Anda benar-benar menguji pemahaman materi.</p>
+        <div class="grid-2" style="margin-top:1rem;">
+          <div class="form-group">
+            <label for="quizCount">Jumlah Soal</label>
+            <select id="quizCount">
+              <option value="10">10 Soal</option>
+              <option value="20">20 Soal</option>
+              <option value="30">30 Soal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quizTopic">Cakupan Materi</label>
+            <select id="quizTopic">
+              <option value="all">Semua Materi (50 soal tersedia)</option>
+              <option value="m1">Materi 1: File & Resource Sharing (25 soal)</option>
+              <option value="m2">Materi 2: Alamat Jaringan & Konektivitas (25 soal)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="startQuiz()">Mulai Evaluasi</button>
+          <button class="btn btn-outline" id="btnRetryWrongQuiz" onclick="startRetryWrongQuiz()">Ulangi Soal yang Salah (0)</button>
+        </div>
+      </div>
+
+      <div id="quizActive" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <span class="tag tag-info" id="quizProgressLabel">Soal 1 dari 10</span>
+          <span style="font-size:0.86rem; color:var(--muted);" id="quizModeLabel">Mode: Evaluasi Reguler</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="quizProgressBar"></div>
+        </div>
+        <h3 id="quizQuestionText" style="color:var(--text); margin:1rem 0;"></h3>
+        <div id="quizOptionsWrap"></div>
+        <div class="btn-group" style="justify-content:space-between; margin-top:1.25rem;">
+          <button class="btn btn-outline" id="btnPrevQ" onclick="prevQuestion()">Sebelumnya</button>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary" id="btnNextQ" onclick="nextQuestion()">Berikutnya</button>
+            <button class="btn btn-accent" id="btnFinishQ" style="display:none;" onclick="finishQuiz()">Selesai & Koreksi</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizResult" style="display:none;">
+        <div class="card">
+          <h2>Hasil Evaluasi</h2>
+          <div class="grid-4" style="margin:1rem 0;">
+            <div class="stat-box">
+              <div class="stat-label">Nilai Akhir</div>
+              <div class="stat-value" id="resScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Benar</div>
+              <div class="stat-value" style="color:var(--success);" id="resCorrect">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Salah</div>
+              <div class="stat-value" style="color:var(--danger);" id="resWrong">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Predikat</div>
+              <div class="stat-value" style="font-size:1.25rem; color:var(--accent);" id="resGrade">-</div>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="resetQuizUI()">Evaluasi Baru</button>
+            <button class="btn btn-danger" id="btnRetryCurrentWrong" onclick="retrySessionWrong()">Ulangi Soal yang Salah</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Pembahasan Lengkap</h3>
+          <div id="reviewContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAMBAH MATERI DINAMIS -->
+    <section id="tambah" class="section">
+      <div class="card">
+        <h2>Tambah Materi Baru (Dinamis)</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Dosen atau mahasiswa dapat menambahkan materi tambahan secara dinamis. Materi akan tersimpan otomatis pada browser perangkat ini.</p>
+        <form id="addMateriForm" onsubmit="addCustomMaterial(event)">
+          <div class="form-group">
+            <label for="newTitle">Judul Materi</label>
+            <input type="text" id="newTitle" required placeholder="Contoh: Keamanan Data pada Pertukaran Informasi Kesehatan" />
+          </div>
+          <div class="form-group">
+            <label for="newSummary">Ringkasan Singkat</label>
+            <input type="text" id="newSummary" required placeholder="Contoh: Dasar enkripsi, backup, dan akses pengguna di fasyankes" />
+          </div>
+          <div class="form-group">
+            <label for="newContent">Isi Materi Lengkap (mendukung baris baru)</label>
+            <textarea id="newContent" rows="7" required placeholder="Tuliskan penjelasan materi secara terstruktur di sini..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Materi</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Ruang Kuliah Pertukaran Informasi Kesehatan</strong> &bull; Mahasiswa Apikes Iris &bull; Siap publikasi GitHub Pages (100% HTML, CSS, JavaScript tanpa API Key).
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA MATERI BAWAAN (2 MATERI, BISA DITAMBAH SECARA DINAMIS)
+    // =========================================================================
+    const DEFAULT_MATERIALS = [
+      {
+        id: "m1",
+        title: "Materi 1: Setting Jaringan Dasar — File Sharing dan Resource Sharing",
+        summary: "Konsep berbagi berkas, folder, dan printer lokal dengan aman pada lingkungan fasilitas pelayanan kesehatan.",
+        isDefault: true,
+        html: `
+          <h3>1. Pengertian File Sharing dan Resource Sharing</h3>
+          <p><strong>File sharing</strong> adalah proses berbagi berkas atau folder melalui jaringan lokal (LAN) sehingga pengguna lain yang berwenang dapat mengakses dokumen secara bersama. <strong>Resource sharing</strong> mencakup berbagi sumber daya perangkat keras seperti printer, scanner, maupun media penyimpanan.</p>
+          <div class="callout">
+            <strong>Relevansi di Rekam Medis:</strong> Staf pendaftaran, poli, dan unit rekam medis dapat mencetak formulir pada satu printer jaringan bersama serta bertukar laporan tanpa perlu memindahkan flashdisk.
+          </div>
+
+          <h3>2. Protokol dan Arsitektur Dasar</h3>
+          <ul>
+            <li><strong>SMB (Server Message Block):</strong> Protokol utama Windows untuk layanan file dan printer sharing (port TCP <code>445</code>).</li>
+            <li><strong>Peer-to-Peer (Workgroup):</strong> Setiap komputer setara, dapat bertindak sebagai penyedia (host) sekaligus pengguna (klien). Nama grup default adalah <code>WORKGROUP</code>.</li>
+            <li><strong>Hidden Share:</strong> Menambahkan tanda dolar <code>$</code> di akhir nama share (misal <code>Laporan$</code>) agar folder tidak muncul di daftar umum.</li>
+          </ul>
+
+          <h3>3. Langkah Pengaturan File Sharing di Windows</h3>
+          <ol>
+            <li>Pastikan profil jaringan disetel ke <strong>Private Network</strong> (bukan Public).</li>
+            <li>Buka <em>Control Panel → Network and Sharing Center → Change advanced sharing settings</em>.</li>
+            <li>Aktifkan <strong>Turn on network discovery</strong> dan <strong>Turn on file and printer sharing</strong>.</li>
+            <li>Klik kanan folder yang ingin dibagikan → <em>Properties → tab Sharing → Advanced Sharing</em>.</li>
+            <li>Centang <strong>Share this folder</strong>, tentukan nama share, lalu klik <strong>Permissions</strong> untuk mengatur hak akses.</li>
+            <li>Untuk mengakses dari komputer lain, tekan <code>Windows + R</code> lalu ketik alamat UNC, misalnya <code>\\192.168.1.10\NamaFolder</code>.</li>
+          </ol>
+
+          <h3>4. Memahami Hak Akses (Permissions)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Hak Akses</th><th>Kemampuan Pengguna</th><th>Contoh Penggunaan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Read</strong></td><td>Melihat isi dan menyalin berkas saja</td><td>Arsip SOP, staf tamu</td></tr>
+                <tr><td><strong>Change / Modify</strong></td><td>Membaca, mengubah, dan menghapus berkas</td><td>Tim kerja harian</td></tr>
+                <tr><td><strong>Full Control</strong></td><td>Kendali penuh termasuk mengatur izin</td><td>Administrator sistem</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Prinsip Penting:</strong> Jika <em>Share Permission</em> dan <em>NTFS Permission</em> memiliki nilai berbeda, akses jaringan selalu mengikuti aturan yang <strong>paling ketat (most restrictive)</strong>.</p>
+
+          <h3>5. Berbagi Printer (Resource Sharing)</h3>
+          <ol>
+            <li>Buka <em>Control Panel → Devices and Printers</em> pada komputer host.</li>
+            <li>Klik kanan printer → <em>Printer properties → tab Sharing</em>.</li>
+            <li>Centang <strong>Share this printer</strong> dan berikan nama yang jelas.</li>
+            <li>Pada komputer klien dalam satu jaringan, buka alamat UNC host lalu klik ganda ikon printer untuk memasangnya.</li>
+          </ol>
+        `
+      },
+      {
+        id: "m2",
+        title: "Materi 2: Setting Jaringan Dasar — Koneksi Internet, Alamat Jaringan, dan Uji Konektivitas",
+        summary: "Memahami IPv4, Subnet Mask, Gateway, DNS, DHCP, serta pengujian konektivitas dengan CMD.",
+        isDefault: true,
+        html: `
+          <h3>1. Komponen Utama Alamat Jaringan (IPv4)</h3>
+          <p>Agar komputer dapat saling berkomunikasi di jaringan lokal maupun terhubung ke internet, diperlukan empat parameter utama:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Parameter</th><th>Fungsi Utama</th><th>Contoh</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>IP Address</strong></td><td>Identitas numerik unik perangkat (32 bit / 4 oktet)</td><td><code>192.168.1.15</code></td></tr>
+                <tr><td><strong>Subnet Mask</strong></td><td>Memisahkan identitas network dan host (<code>/24</code>)</td><td><code>255.255.255.0</code></td></tr>
+                <tr><td><strong>Default Gateway</strong></td><td>Pintu keluar menuju jaringan lain atau internet</td><td><code>192.168.1.1</code></td></tr>
+                <tr><td><strong>DNS Server</strong></td><td>Menerjemahkan nama domain menjadi alamat IP</td><td><code>8.8.8.8</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Alamat IP Statis vs Dinamis (DHCP)</h3>
+          <ul>
+            <li><strong>IP Statis:</strong> Diatur manual dan bersifat tetap. Cocok untuk server SIMRS, printer jaringan, dan komputer host file sharing.</li>
+            <li><strong>IP Dinamis (DHCP):</strong> Dibagikan otomatis oleh server DHCP pada router. Praktis untuk laptop, tablet, dan perangkat klien umum.</li>
+          </ul>
+          <p>Rentang alamat <strong>IP Private</strong> yang umum digunakan pada jaringan lokal (standar RFC 1918): Kelas A (<code>10.0.0.0 – 10.255.255.255</code>), Kelas B (<code>172.16.0.0 – 172.31.255.255</code>), dan Kelas C (<code>192.168.0.0 – 192.168.255.255</code>).</p>
+
+          <h3>3. Langkah Pengaturan Alamat Jaringan di Windows</h3>
+          <ol>
+            <li>Tekan <code>Windows + R</code>, ketik <code>ncpa.cpl</code> lalu tekan Enter.</li>
+            <li>Klik kanan adaptor jaringan (Ethernet/Wi-Fi) → <em>Properties</em>.</li>
+            <li>Pilih <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> lalu klik <em>Properties</em>.</li>
+            <li>Pilih <em>Obtain an IP address automatically</em> untuk DHCP, atau <em>Use the following IP address</em> untuk IP Statis.</li>
+          </ol>
+
+          <h3>4. Uji Konektivitas Menggunakan Command Prompt</h3>
+          <ul>
+            <li><code>ipconfig /all</code> — Menampilkan konfigurasi lengkap IP, MAC Address, Gateway, dan DNS.</li>
+            <li><code>ipconfig /renew</code> — Meminta ulang alamat IP baru dari DHCP server.</li>
+            <li><code>ipconfig /flushdns</code> — Membersihkan cache DNS lokal.</li>
+            <li><code>ping [alamat]</code> — Menguji konektivitas dengan paket ICMP. Gunakan <code>ping -t</code> untuk pengujian terus-menerus dan <code>Ctrl + C</code> untuk berhenti.</li>
+            <li><code>tracert [alamat]</code> — Melacak rute dan lompatan (hop) router menuju tujuan.</li>
+            <li><code>nslookup [domain]</code> — Menguji apakah DNS mampu menerjemahkan nama domain ke IP.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Urutan Troubleshooting Cepat:</strong> (1) <code>ping 127.0.0.1</code> (uji NIC lokal) → (2) <code>ping gateway</code> (uji koneksi ke router) → (3) <code>ping 8.8.8.8</code> (uji internet) → (4) <code>ping domain</code> (uji DNS).
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // BANK SOAL (50 NOMOR, SELISIH KATA OPSI MAKSIMAL 2 KATA)
+    // =========================================================================
+    const QUESTION_BANK = [
+  {
+    "id": 1,
+    "topic": "m1",
+    "q": "Protokol standar yang umum digunakan Windows untuk layanan file sharing pada jaringan lokal adalah...",
+    "options": [
+      "Server Message Block",
+      "Simple Mail Transfer",
+      "File Transfer Protocol",
+      "Hypertext Transfer Protocol"
+    ],
+    "answer": 0,
+    "explanation": "Server Message Block (SMB) merupakan protokol utama pada sistem operasi Windows untuk berbagi berkas, folder, dan printer dalam jaringan lokal (LAN)."
+  },
+  {
+    "id": 2,
+    "topic": "m1",
+    "q": "Tujuan utama penerapan resource sharing di unit rekam medis rumah sakit adalah...",
+    "options": [
+      "Meningkatkan efisiensi penggunaan perangkat",
+      "Mengurangi jumlah komputer kerja",
+      "Menghapus kebutuhan jaringan lokal",
+      "Membatasi akses data pegawai"
+    ],
+    "answer": 0,
+    "explanation": "Resource sharing memungkinkan beberapa komputer menggunakan satu perangkat seperti printer atau penyimpanan secara bersama sehingga lebih efisien dan hemat biaya."
+  },
+  {
+    "id": 3,
+    "topic": "m1",
+    "q": "Hak akses 'Read' pada folder yang dibagikan memungkinkan pengguna jaringan untuk...",
+    "options": [
+      "Melihat dan menyalin berkas",
+      "Mengubah dan menghapus berkas",
+      "Menambah folder baru saja",
+      "Mengatur izin pengguna lain"
+    ],
+    "answer": 0,
+    "explanation": "Izin Read (baca) hanya memberikan hak kepada pengguna untuk membuka, melihat isi, dan menyalin berkas tanpa dapat mengubah atau menghapusnya."
+  },
+  {
+    "id": 4,
+    "topic": "m1",
+    "q": "Hak akses tertinggi yang memungkinkan pengguna mengubah, menghapus, serta mengatur izin folder adalah...",
+    "options": [
+      "Full Control",
+      "Read Only",
+      "Write Access",
+      "Change Only"
+    ],
+    "answer": 0,
+    "explanation": "Full Control memberikan kendali penuh kepada pengguna untuk membaca, menulis, mengubah, menghapus, serta mengatur hak akses bagi pengguna lain."
+  },
+  {
+    "id": 5,
+    "topic": "m1",
+    "q": "Pengaturan 'Network Profile' yang paling sesuai agar komputer dapat berbagi berkas dengan aman di kantor adalah...",
+    "options": [
+      "Private Network",
+      "Public Network",
+      "Guest Network",
+      "External Network"
+    ],
+    "answer": 0,
+    "explanation": "Private Network digunakan untuk jaringan terpercaya seperti kantor atau rumah sehingga fitur Network Discovery dan file sharing dapat aktif dengan aman."
+  },
+  {
+    "id": 6,
+    "topic": "m1",
+    "q": "Fitur pada Windows yang berfungsi agar komputer dapat terlihat oleh perangkat lain dalam satu LAN adalah...",
+    "options": [
+      "Network Discovery",
+      "Remote Desktop",
+      "Disk Management",
+      "Task Scheduler"
+    ],
+    "answer": 0,
+    "explanation": "Network Discovery memungkinkan komputer menemukan perangkat lain dan terlihat oleh perangkat lain pada jaringan lokal yang sama."
+  },
+  {
+    "id": 7,
+    "topic": "m1",
+    "q": "Format penulisan alamat UNC yang benar untuk mengakses folder 'RekamMedis' di komputer 192.168.1.10 adalah...",
+    "options": [
+      "\\\\192.168.1.10\\RekamMedis",
+      "//192.168.1.10/RekamMedis",
+      "http://192.168.1.10/RekamMedis",
+      "ftp://192.168.1.10\\RekamMedis"
+    ],
+    "answer": 0,
+    "explanation": "Format Universal Naming Convention (UNC) pada Windows menggunakan dua garis miring terbalik (backslash) di awal diikuti alamat IP atau nama host lalu nama folder."
+  },
+  {
+    "id": 8,
+    "topic": "m1",
+    "q": "Perbedaan utama antara NTFS Permissions dan Share Permissions saat diakses melalui jaringan adalah...",
+    "options": [
+      "Aturan paling ketat berlaku",
+      "Aturan paling longgar berlaku",
+      "Share permission selalu diabaikan",
+      "NTFS permission tidak berpengaruh"
+    ],
+    "answer": 0,
+    "explanation": "Ketika sebuah folder diakses lewat jaringan, sistem menggabungkan Share Permissions dan NTFS Permissions, lalu menerapkan aturan yang paling ketat (most restrictive)."
+  },
+  {
+    "id": 9,
+    "topic": "m1",
+    "q": "Cara tercepat untuk membuka jendela 'Run' guna mengakses folder bersama di Windows adalah menekan...",
+    "options": [
+      "Windows + R",
+      "Windows + E",
+      "Control + R",
+      "Alt + F4"
+    ],
+    "answer": 0,
+    "explanation": "Kombinasi tombol Windows + R membuka dialog Run sehingga pengguna dapat langsung mengetikkan alamat UNC seperti \\\\192.168.1.10."
+  },
+  {
+    "id": 10,
+    "topic": "m1",
+    "q": "Fitur 'Map Network Drive' pada Windows Explorer berguna untuk...",
+    "options": [
+      "Membuat huruf drive permanen",
+      "Menghapus folder jaringan otomatis",
+      "Mengganti alamat IP komputer",
+      "Mempercepat koneksi internet rumah"
+    ],
+    "answer": 0,
+    "explanation": "Map Network Drive menghubungkan folder bersama di jaringan ke huruf drive lokal (misal Z:) agar lebih mudah diakses kembali."
+  },
+  {
+    "id": 11,
+    "topic": "m1",
+    "q": "Jika opsi 'Password protected sharing' diaktifkan, maka pengguna lain yang mengakses folder wajib...",
+    "options": [
+      "Memasukkan akun dan sandi",
+      "Mematikan antivirus lokal terlebih",
+      "Mengubah alamat IP statis",
+      "Menghubungkan kabel USB langsung"
+    ],
+    "answer": 0,
+    "explanation": "Password protected sharing mewajibkan pengguna memasukkan nama akun dan kata sandi yang terdaftar pada komputer host demi keamanan data."
+  },
+  {
+    "id": 12,
+    "topic": "m1",
+    "q": "Nama kelompok kerja logis default pada komputer Windows dalam jaringan peer-to-peer adalah...",
+    "options": [
+      "WORKGROUP",
+      "LOCALHOST",
+      "NETWORK",
+      "DEFAULT"
+    ],
+    "answer": 0,
+    "explanation": "WORKGROUP adalah nama grup kerja bawaan Windows untuk memudahkan pengelompokan dan penemuan komputer dalam jaringan peer-to-peer."
+  },
+  {
+    "id": 13,
+    "topic": "m1",
+    "q": "Perangkat keras yang paling sering dibagikan melalui fitur resource sharing di ruang administrasi klinik adalah...",
+    "options": [
+      "Printer jaringan",
+      "Monitor tambahan",
+      "Mouse nirkabel",
+      "Keyboard eksternal"
+    ],
+    "answer": 0,
+    "explanation": "Printer jaringan adalah contoh perangkat keras paling umum yang dibagikan sehingga seluruh komputer staf dapat mencetak dokumen secara bersama."
+  },
+  {
+    "id": 14,
+    "topic": "m1",
+    "q": "Ketika membagikan folder berisi data pasien, pengaturan izin yang paling disarankan untuk staf tamu adalah...",
+    "options": [
+      "Read Only saja",
+      "Full Control penuh",
+      "Change dan Delete",
+      "Modify tanpa batas"
+    ],
+    "answer": 0,
+    "explanation": "Menerapkan prinsip least privilege, staf tamu sebaiknya hanya diberi akses Read Only agar tidak dapat mengubah atau menghapus data penting pasien."
+  },
+  {
+    "id": 15,
+    "topic": "m1",
+    "q": "Tanda dolar ($) yang ditambahkan di akhir nama share folder (contoh: Data$) berfungsi untuk...",
+    "options": [
+      "Menyembunyikan folder dari daftar",
+      "Mengenkripsi isi seluruh berkas",
+      "Menghapus folder secara otomatis",
+      "Membatasi ukuran penyimpanan folder"
+    ],
+    "answer": 0,
+    "explanation": "Menambahkan karakter '$' di belakang nama share menjadikannya hidden share sehingga tidak tampil saat pengguna lain menelusuri jaringan secara umum."
+  },
+  {
+    "id": 16,
+    "topic": "m1",
+    "q": "Komponen Windows yang dapat memblokir akses file sharing meski konfigurasi share sudah benar adalah...",
+    "options": [
+      "Windows Firewall",
+      "Device Manager",
+      "Control Panel",
+      "Disk Cleanup"
+    ],
+    "answer": 0,
+    "explanation": "Windows Firewall yang memblokir port SMB (445) dapat mencegah komputer lain mengakses folder bersama meski pengaturan sharing sudah aktif."
+  },
+  {
+    "id": 17,
+    "topic": "m1",
+    "q": "Nomor port TCP standar yang digunakan oleh protokol SMB modern untuk file sharing adalah...",
+    "options": [
+      "Port 445",
+      "Port 80",
+      "Port 21",
+      "Port 53"
+    ],
+    "answer": 0,
+    "explanation": "SMB modern berjalan langsung di atas TCP menggunakan port 445 untuk komunikasi berbagi berkas dan printer."
+  },
+  {
+    "id": 18,
+    "topic": "m1",
+    "q": "Istilah untuk arsitektur jaringan di mana setiap komputer dapat bertindak sebagai server sekaligus klien adalah...",
+    "options": [
+      "Peer-to-peer",
+      "Client-server",
+      "Mainframe",
+      "Broadcast"
+    ],
+    "answer": 0,
+    "explanation": "Pada jaringan peer-to-peer, tidak ada server terpusat; setiap komputer memiliki kedudukan setara dan dapat saling berbagi sumber daya."
+  },
+  {
+    "id": 19,
+    "topic": "m1",
+    "q": "Jika sebuah folder memiliki Share Permission 'Full Control' dan NTFS Permission 'Read', maka akses efektifnya adalah...",
+    "options": [
+      "Read saja",
+      "Full Control penuh",
+      "Write dan Read",
+      "Tidak ada akses"
+    ],
+    "answer": 0,
+    "explanation": "Aturan akses efektif melalui jaringan mengambil izin paling ketat, yaitu irisan antara Full Control dan Read sehingga menghasilkan Read saja."
+  },
+  {
+    "id": 20,
+    "topic": "m1",
+    "q": "Mengaktifkan 'Turn on file and printer sharing' dilakukan pada menu...",
+    "options": [
+      "Advanced sharing settings",
+      "Display resolution settings",
+      "Windows update settings",
+      "Power management settings"
+    ],
+    "answer": 0,
+    "explanation": "Opsi untuk mengaktifkan atau menonaktifkan Network Discovery serta file and printer sharing berada di menu Advanced sharing settings."
+  },
+  {
+    "id": 21,
+    "topic": "m1",
+    "q": "Langkah pertama saat berbagi printer lokal agar dapat dipakai komputer lain di jaringan adalah...",
+    "options": [
+      "Mengaktifkan Share this printer",
+      "Mencabut kabel listrik printer",
+      "Menghapus driver printer lama",
+      "Mengganti tinta warna printer"
+    ],
+    "answer": 0,
+    "explanation": "Di menu Printer Properties tab Sharing, pengguna harus mencentang opsi 'Share this printer' dan memberikan nama share yang mudah dikenali."
+  },
+  {
+    "id": 22,
+    "topic": "m1",
+    "q": "Manfaat utama dari 'Advanced Sharing' dibanding 'Give access to' sederhana adalah...",
+    "options": [
+      "Pengaturan jumlah pengguna simultan",
+      "Ukuran berkas menjadi kecil",
+      "Kecepatan internet meningkat tajam",
+      "Antivirus aktif secara otomatis"
+    ],
+    "answer": 0,
+    "explanation": "Advanced Sharing menyediakan pengaturan lanjutan seperti membatasi jumlah pengguna simultan (simultaneous users), nama share khusus, dan konfigurasi izin lebih detail."
+  },
+  {
+    "id": 23,
+    "topic": "m1",
+    "q": "Risiko utama apabila folder 'Everyone' diberi izin 'Full Control' tanpa kata sandi adalah...",
+    "options": [
+      "Data mudah diubah orang",
+      "Kabel jaringan cepat putus",
+      "Layar monitor menjadi redup",
+      "Printer berhenti mengeluarkan kertas"
+    ],
+    "answer": 0,
+    "explanation": "Memberi izin Full Control kepada Everyone tanpa proteksi kata sandi membuat seluruh pengguna di jaringan berpotensi mengubah, menghapus, atau menyebarkan malware ke folder tersebut."
+  },
+  {
+    "id": 24,
+    "topic": "m1",
+    "q": "Untuk membagikan berkas di jaringan lokal dengan aman antar sistem operasi Windows dan Linux, protokol yang umum digunakan adalah...",
+    "options": [
+      "Samba / SMB",
+      "SNMP / UDP",
+      "SMTP / TCP",
+      "ICMP / Echo"
+    ],
+    "answer": 0,
+    "explanation": "Samba merupakan implementasi perangkat lunak bebas dari protokol SMB yang memungkinkan berbagi berkas lintas platform antara Linux dan Windows."
+  },
+  {
+    "id": 25,
+    "topic": "m1",
+    "q": "Sebelum menambahkan printer jaringan di komputer klien, syarat paling mendasar yang harus terpenuhi adalah...",
+    "options": [
+      "Satu jaringan dengan host",
+      "Menggunakan merek monitor sama",
+      "Memiliki kartu suara aktif",
+      "Terpasang dua hard disk"
+    ],
+    "answer": 0,
+    "explanation": "Komputer klien harus terhubung pada segmen jaringan lokal yang sama (atau dapat dijangkau melalui routing) dengan komputer host yang membagikan printer."
+  },
+  {
+    "id": 26,
+    "topic": "m2",
+    "q": "Alamat numerik unik yang digunakan untuk mengidentifikasi setiap perangkat pada jaringan berbasis IP adalah...",
+    "options": [
+      "IP Address",
+      "MAC Address",
+      "Subnet Mask",
+      "Domain Name"
+    ],
+    "answer": 0,
+    "explanation": "IP Address (Internet Protocol Address) adalah alamat logis numerik yang mengidentifikasi perangkat secara unik dalam jaringan."
+  },
+  {
+    "id": 27,
+    "topic": "m2",
+    "q": "Panjang total bit pada alamat IPv4 standar yang umum digunakan di jaringan lokal adalah...",
+    "options": [
+      "32 bit",
+      "64 bit",
+      "48 bit",
+      "128 bit"
+    ],
+    "answer": 0,
+    "explanation": "IPv4 terdiri atas 32 bit yang dibagi menjadi 4 oktet (masing-masing 8 bit), misalnya 192.168.1.1."
+  },
+  {
+    "id": 28,
+    "topic": "m2",
+    "q": "Perangkat jaringan yang berfungsi menghubungkan jaringan lokal ke jaringan luar seperti internet disebut...",
+    "options": [
+      "Default Gateway",
+      "Network Switch",
+      "Access Point",
+      "Patch Panel"
+    ],
+    "answer": 0,
+    "explanation": "Default Gateway (biasanya router) menjadi pintu keluar bagi paket data dari jaringan lokal menuju jaringan lain atau internet."
+  },
+  {
+    "id": 29,
+    "topic": "m2",
+    "q": "Layanan yang menerjemahkan nama domain seperti kemkes.go.id menjadi alamat IP adalah...",
+    "options": [
+      "Domain Name System",
+      "Dynamic Host Configuration",
+      "Network Address Translation",
+      "Virtual Private Network"
+    ],
+    "answer": 0,
+    "explanation": "DNS (Domain Name System) bertugas menerjemahkan nama domain yang mudah diingat manusia menjadi alamat IP numerik yang dipahami komputer."
+  },
+  {
+    "id": 30,
+    "topic": "m2",
+    "q": "Protokol yang bertugas memberikan alamat IP secara otomatis kepada perangkat klien adalah...",
+    "options": [
+      "DHCP Server",
+      "DNS Server",
+      "HTTP Server",
+      "FTP Server"
+    ],
+    "answer": 0,
+    "explanation": "DHCP (Dynamic Host Configuration Protocol) secara otomatis mendistribusikan alamat IP, subnet mask, gateway, dan DNS kepada klien."
+  },
+  {
+    "id": 31,
+    "topic": "m2",
+    "q": "Fungsi utama Subnet Mask 255.255.255.0 pada alamat IPv4 adalah memisahkan...",
+    "options": [
+      "Bagian network dan host",
+      "Alamat publik dan lokal",
+      "Kecepatan unduh dan unggah",
+      "Kabel lurus dan silang"
+    ],
+    "answer": 0,
+    "explanation": "Subnet mask menentukan bagian mana dari alamat IP yang berperan sebagai identitas jaringan (network ID) dan identitas perangkat (host ID)."
+  },
+  {
+    "id": 32,
+    "topic": "m2",
+    "q": "Perintah dasar pada Command Prompt Windows untuk menguji konektivitas ke alamat IP tujuan adalah...",
+    "options": [
+      "ping",
+      "ipconfig",
+      "netstat",
+      "tracert"
+    ],
+    "answer": 0,
+    "explanation": "Perintah 'ping' mengirimkan paket ICMP Echo Request ke alamat tujuan untuk memeriksa apakah perangkat tersebut aktif dan dapat dijangkau."
+  },
+  {
+    "id": 33,
+    "topic": "m2",
+    "q": "Perintah pada Windows untuk menampilkan konfigurasi IP, subnet mask, dan default gateway lengkap adalah...",
+    "options": [
+      "ipconfig /all",
+      "ping /all",
+      "tracert /all",
+      "nslookup /all"
+    ],
+    "answer": 0,
+    "explanation": "Perintah 'ipconfig /all' menampilkan detail lengkap adaptor jaringan termasuk alamat fisik (MAC), alamat IP, DNS, dan status DHCP."
+  },
+  {
+    "id": 34,
+    "topic": "m2",
+    "q": "Pesan balasan 'Reply from 192.168.1.1: bytes=32 time<1ms' saat melakukan ping menunjukkan...",
+    "options": [
+      "Koneksi berhasil dan stabil",
+      "Koneksi terputus di tengah",
+      "Alamat IP tidak valid",
+      "Server sedang mengalami gangguan"
+    ],
+    "answer": 0,
+    "explanation": "Pesan 'Reply from...' dengan waktu latensi rendah menunjukkan perangkat tujuan berhasil merespons paket ICMP dan koneksi berjalan baik."
+  },
+  {
+    "id": 35,
+    "topic": "m2",
+    "q": "Pesan 'Request timed out' pada hasil uji perintah ping umumnya menandakan bahwa...",
+    "options": [
+      "Paket tidak menerima balasan",
+      "Alamat IP sudah benar",
+      "Kecepatan jaringan sangat tinggi",
+      "Kabel jaringan baru diganti"
+    ],
+    "answer": 0,
+    "explanation": "Request timed out terjadi ketika paket ping yang dikirim tidak mendapatkan balasan dalam batas waktu tertentu, bisa karena firewall, jaringan putus, atau host mati."
+  },
+  {
+    "id": 36,
+    "topic": "m2",
+    "q": "Alamat loopback standar yang digunakan untuk menguji kartu jaringan (NIC) lokal sendiri adalah...",
+    "options": [
+      "127.0.0.1",
+      "192.168.0.1",
+      "10.0.0.1",
+      "172.16.0.1"
+    ],
+    "answer": 0,
+    "explanation": "Alamat 127.0.0.1 adalah alamat loopback (localhost) yang mengembalikan paket ke perangkat itu sendiri untuk memverifikasi fungsi TCP/IP lokal."
+  },
+  {
+    "id": 37,
+    "topic": "m2",
+    "q": "Perintah yang tepat untuk melacak rute atau lompatan (hop) paket data menuju server tujuan adalah...",
+    "options": [
+      "tracert",
+      "ipconfig",
+      "ping",
+      "arp"
+    ],
+    "answer": 0,
+    "explanation": "Perintah 'tracert' (traceroute) menampilkan seluruh router atau hop yang dilewati paket data dari komputer pengirim hingga mencapai tujuan."
+  },
+  {
+    "id": 38,
+    "topic": "m2",
+    "q": "Rentang alamat IP berikut ini yang termasuk kategori IP Private Kelas C adalah...",
+    "options": [
+      "192.168.0.0 - 192.168.255.255",
+      "10.0.0.0 - 10.255.255.255",
+      "172.16.0.0 - 172.31.255.255",
+      "202.134.0.0 - 202.134.255.255"
+    ],
+    "answer": 0,
+    "explanation": "Standar RFC 1918 menetapkan rentang 192.168.0.0 hingga 192.168.255.255 sebagai alamat IP Private Kelas C untuk jaringan lokal."
+  },
+  {
+    "id": 39,
+    "topic": "m2",
+    "q": "Penyebab paling umum ketika dua komputer di satu LAN gagal terhubung akibat IP yang sama adalah...",
+    "options": [
+      "Konflik alamat IP",
+      "Kelebihan kapasitas RAM",
+      "Suhu ruangan terlalu dingin",
+      "Resolusi layar tidak sesuai"
+    ],
+    "answer": 0,
+    "explanation": "IP Address Conflict terjadi ketika dua perangkat menggunakan alamat IP statis yang sama dalam satu jaringan lokal sehingga mengganggu komunikasi data."
+  },
+  {
+    "id": 40,
+    "topic": "m2",
+    "q": "Notasi CIDR /24 pada jaringan IPv4 setara dengan nilai subnet mask desimal...",
+    "options": [
+      "255.255.255.0",
+      "255.255.0.0",
+      "255.0.0.0",
+      "255.255.255.128"
+    ],
+    "answer": 0,
+    "explanation": "Notasi /24 berarti 24 bit pertama bernilai 1 untuk network ID, sehingga bentuk desimal bertitiknya adalah 255.255.255.0."
+  },
+  {
+    "id": 41,
+    "topic": "m2",
+    "q": "Perintah Windows yang digunakan untuk meminta ulang alamat IP baru dari DHCP server adalah...",
+    "options": [
+      "ipconfig /renew",
+      "ipconfig /flushdns",
+      "ipconfig /displaydns",
+      "ipconfig /all"
+    ],
+    "answer": 0,
+    "explanation": "Perintah 'ipconfig /renew' meminta konfigurasi alamat IP terbaru dari server DHCP, biasanya dilakukan setelah 'ipconfig /release'."
+  },
+  {
+    "id": 42,
+    "topic": "m2",
+    "q": "Alamat IP yang bersifat tetap dan dikonfigurasi secara manual oleh administrator jaringan disebut...",
+    "options": [
+      "IP Statis",
+      "IP Dinamis",
+      "IP Publik",
+      "IP Sementara"
+    ],
+    "answer": 0,
+    "explanation": "IP Statis diatur secara manual dan tidak berubah-ubah, sangat ideal untuk perangkat penting seperti server rumah sakit, router, atau printer jaringan."
+  },
+  {
+    "id": 43,
+    "topic": "m2",
+    "q": "Jika komputer berhasil ping ke IP 8.8.8.8 tetapi gagal membuka situs web, kemungkinan masalahnya berada pada...",
+    "options": [
+      "Konfigurasi DNS",
+      "Kabel listrik",
+      "Kartu grafis",
+      "Driver printer"
+    ],
+    "answer": 0,
+    "explanation": "Berhasil ping ke alamat IP publik (8.8.8.8) menandakan koneksi internet aktif, sehingga kegagalan membuka domain biasanya disebabkan pengaturan DNS yang keliru."
+  },
+  {
+    "id": 44,
+    "topic": "m2",
+    "q": "Perintah khusus pada Command Prompt untuk menguji resolusi nama domain dari server DNS adalah...",
+    "options": [
+      "nslookup",
+      "chkdsk",
+      "diskpart",
+      "tasklist"
+    ],
+    "answer": 0,
+    "explanation": "Perintah 'nslookup' digunakan untuk memeriksa apakah server DNS dapat menerjemahkan nama domain ke alamat IP dengan benar."
+  },
+  {
+    "id": 45,
+    "topic": "m2",
+    "q": "Nilai TTL (Time To Live) pada keluaran perintah ping berfungsi untuk mencegah paket...",
+    "options": [
+      "Berputar tanpa henti",
+      "Berubah menjadi teks",
+      "Menghapus berkas lokal",
+      "Menggandakan ukuran RAM"
+    ],
+    "answer": 0,
+    "explanation": "TTL membatasi jumlah lompatan (hop) router yang boleh dilewati paket agar tidak terjadi looping tak berujung di dalam jaringan."
+  },
+  {
+    "id": 46,
+    "topic": "m2",
+    "q": "Parameter tambahan pada perintah ping Windows agar pengujian berjalan terus-menerus hingga dihentikan adalah...",
+    "options": [
+      "ping -t",
+      "ping -a",
+      "ping -n",
+      "ping -l"
+    ],
+    "answer": 0,
+    "explanation": "Opsi '-t' membuat perintah ping mengirimkan paket ICMP terus-menerus hingga pengguna menghentikannya dengan menekan Ctrl + C."
+  },
+  {
+    "id": 47,
+    "topic": "m2",
+    "q": "Kombinasi tombol pada Command Prompt untuk menghentikan proses perintah ping -t yang sedang berjalan adalah...",
+    "options": [
+      "Ctrl + C",
+      "Ctrl + V",
+      "Ctrl + Z",
+      "Alt + Tab"
+    ],
+    "answer": 0,
+    "explanation": "Menekan Ctrl + C menghentikan proses ping berkelanjutan sekaligus menampilkan ringkasan statistik paket yang terkirim dan hilang."
+  },
+  {
+    "id": 48,
+    "topic": "m2",
+    "q": "Alamat DNS publik gratis yang populer dan mudah diingat milik layanan Google adalah...",
+    "options": [
+      "8.8.8.8",
+      "1.2.3.4",
+      "9.0.0.1",
+      "4.4.4.4"
+    ],
+    "answer": 0,
+    "explanation": "Google Public DNS menggunakan alamat IP 8.8.8.8 sebagai DNS primer dan 8.8.4.4 sebagai DNS sekunder."
+  },
+  {
+    "id": 49,
+    "topic": "m2",
+    "q": "Dalam sistem jaringan TCP/IP, singkatan dari perintah pemeriksaan konektivitas ICMP adalah...",
+    "options": [
+      "Internet Control Message Protocol",
+      "Internal Computer Management Port",
+      "Internet Connection Media Path",
+      "Integrated Client Modem Protocol"
+    ],
+    "answer": 0,
+    "explanation": "ICMP (Internet Control Message Protocol) digunakan oleh perangkat jaringan untuk mengirim pesan error dan diagnostik seperti pada perintah ping."
+  },
+  {
+    "id": 50,
+    "topic": "m2",
+    "q": "Perintah yang digunakan untuk membersihkan cache DNS lokal pada sistem operasi Windows adalah...",
+    "options": [
+      "ipconfig /flushdns",
+      "ipconfig /release",
+      "ipconfig /renew",
+      "ipconfig /all"
+    ],
+    "answer": 0,
+    "explanation": "Perintah 'ipconfig /flushdns' menghapus rekaman cache DNS lama sehingga komputer akan melakukan permintaan DNS baru ke server."
+  }
+];
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "rk_pik_apikes_iris_v1";
+    let state = {
+      completedMaterials: [],
+      customMaterials: [],
+      quizHistory: [],
+      wrongQuestionIds: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) {
+        console.warn("Gagal memuat penyimpanan lokal:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Gagal menyimpan progres:", e);
+      }
+    }
+
+    function getAllMaterials() {
+      return [...DEFAULT_MATERIALS, ...state.customMaterials];
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function showTab(tabId, btnEl) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+      if (tabId === "beranda") renderDashboard();
+      if (tabId === "materi") renderMaterials();
+      if (tabId === "kuis") updateWrongButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goTab(tabId) {
+      const btn = Array.from(document.querySelectorAll(".nav-btn")).find(b =>
+        b.getAttribute("onclick").includes(`'${tabId}'`)
+      );
+      showTab(tabId, btn);
+    }
+
+    // =========================================================================
+    // DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const allMats = getAllMaterials();
+      const doneCount = allMats.filter(m => state.completedMaterials.includes(m.id)).length;
+      const pct = allMats.length ? Math.round((doneCount / allMats.length) * 100) : 0;
+
+      document.getElementById("overallProgressBar").style.width = pct + "%";
+      document.getElementById("overallProgressText").textContent =
+        `Progres Materi: ${pct}% (${doneCount} dari ${allMats.length} materi selesai)`;
+      document.getElementById("statMateri").textContent = `${doneCount} / ${allMats.length}`;
+      document.getElementById("statKuis").textContent = state.quizHistory.length;
+
+      if (state.quizHistory.length > 0) {
+        const avg = Math.round(
+          state.quizHistory.reduce((acc, item) => acc + item.score, 0) / state.quizHistory.length
+        );
+        document.getElementById("statAvg").textContent = avg;
+      } else {
+        document.getElementById("statAvg").textContent = "-";
+      }
+      document.getElementById("statWrong").textContent = state.wrongQuestionIds.length;
+      updateWrongButtons();
+
+      const hWrap = document.getElementById("historyContainer");
+      if (state.quizHistory.length === 0) {
+        hWrap.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Belum ada riwayat evaluasi. Silakan kerjakan latihan pada tab Evaluasi.</p>`;
+      } else {
+        const rows = state.quizHistory.slice(0, 8).map(h => `
+          <tr>
+            <td>${h.date}</td>
+            <td>${h.mode}</td>
+            <td>${h.correct} / ${h.total}</td>
+            <td><strong>${h.score}</strong></td>
+          </tr>
+        `).join("");
+        hWrap.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Waktu</th><th>Mode</th><th>Benar</th><th>Nilai</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function updateWrongButtons() {
+      const count = state.wrongQuestionIds.length;
+      const b1 = document.getElementById("btnRetryWrongQuiz");
+      const b2 = document.getElementById("btnRetryWrongHome");
+      if (b1) {
+        b1.textContent = `Ulangi Soal yang Salah (${count})`;
+        b1.disabled = count === 0;
+        b1.style.opacity = count === 0 ? "0.55" : "1";
+      }
+      if (b2) {
+        b2.textContent = `Ulangi Soal Salah (${count})`;
+        b2.disabled = count === 0;
+        b2.style.opacity = count === 0 ? "0.55" : "1";
+      }
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Yakin ingin mereset seluruh progres belajar, riwayat nilai, dan soal salah?")) return;
+      state.completedMaterials = [];
+      state.quizHistory = [];
+      state.wrongQuestionIds = [];
+      saveState();
+      renderDashboard();
+      renderMaterials();
+    }
+
+    // =========================================================================
+    // MATERI BELAJAR & TAMBAH DINAMIS
+    // =========================================================================
+    function renderMaterials() {
+      const list = document.getElementById("materiList");
+      const allMats = getAllMaterials();
+      list.innerHTML = allMats.map(m => {
+        const done = state.completedMaterials.includes(m.id);
+        return `
+          <div style="border:1px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:0.8rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; margin-bottom:0.25rem;">
+                <strong style="font-size:1rem;">${escapeHtml(m.title)}</strong>
+                <span class="tag ${done ? 'tag-done' : 'tag-pending'}">${done ? 'Selesai' : 'Belum Selesai'}</span>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--muted);">${escapeHtml(m.summary)}</p>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="openMaterial('${m.id}')">Baca</button>
+              ${!m.isDefault ? `<button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:var(--danger);" onclick="deleteCustomMaterial('${m.id}')">Hapus</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openMaterial(id) {
+      const mat = getAllMaterials().find(m => m.id === id);
+      if (!mat) return;
+      const done = state.completedMaterials.includes(mat.id);
+      const viewer = document.getElementById("materiViewer");
+      viewer.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 style="margin:0;">${escapeHtml(mat.title)}</h2>
+            <span class="tag ${done ? 'tag-done' : 'tag-pending'}">${done ? 'Selesai' : 'Belum Selesai'}</span>
+          </div>
+          <div>${mat.html}</div>
+          <div class="btn-group" style="margin-top:1.25rem; border-top:1px solid var(--border); padding-top:1rem;">
+            <button class="btn ${done ? 'btn-outline' : 'btn-primary'}" onclick="toggleMaterialComplete('${mat.id}')">
+              ${done ? 'Batalkan Tanda Selesai' : 'Tandai Materi Selesai'}
+            </button>
+            <button class="btn btn-accent" onclick="goTab('kuis')">Lanjut ke Evaluasi</button>
+          </div>
+        </div>
+      `;
+      viewer.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleMaterialComplete(id) {
+      if (state.completedMaterials.includes(id)) {
+        state.completedMaterials = state.completedMaterials.filter(x => x !== id);
+      } else {
+        state.completedMaterials.push(id);
+      }
+      saveState();
+      renderMaterials();
+      openMaterial(id);
+    }
+
+    function addCustomMaterial(e) {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const summary = document.getElementById("newSummary").value.trim();
+      const content = document.getElementById("newContent").value.trim();
+      if (!title || !summary || !content) return;
+
+      const htmlBody = content
+        .split(/\n+/)
+        .map(line => `<p>${escapeHtml(line)}</p>`)
+        .join("");
+
+      const newMat = {
+        id: "custom_" + Date.now(),
+        title,
+        summary,
+        isDefault: false,
+        html: htmlBody
+      };
+      state.customMaterials.push(newMat);
+      saveState();
+      document.getElementById("addMateriForm").reset();
+      alert("Materi baru berhasil ditambahkan dan tersimpan pada perangkat Anda!");
+      goTab("materi");
+      openMaterial(newMat.id);
+    }
+
+    function deleteCustomMaterial(id) {
+      if (!confirm("Hapus materi tambahan ini?")) return;
+      state.customMaterials = state.customMaterials.filter(m => m.id !== id);
+      state.completedMaterials = state.completedMaterials.filter(x => x !== id);
+      saveState();
+      document.getElementById("materiViewer").innerHTML = "";
+      renderMaterials();
+    }
+
+    // =========================================================================
+    // CONTOH SOAL TOGGLE
+    // =========================================================================
+    function toggleExample(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE (SHUFFLE, AUTO-GRADE, EXPLANATION, RETRY WRONG)
+    // =========================================================================
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let sessionMode = "Evaluasi Reguler";
+    let lastSessionWrong = [];
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(q) {
+      const indexedOpts = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.answer
+      }));
+      const shuffledOpts = shuffle(indexedOpts);
+      return {
+        id: q.id,
+        q: q.q,
+        options: shuffledOpts,
+        explanation: q.explanation
+      };
+    }
+
+    function startQuiz() {
+      const count = parseInt(document.getElementById("quizCount").value, 10);
+      const topic = document.getElementById("quizTopic").value;
+      let pool = topic === "all"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.topic === topic);
+
+      const finalCount = Math.min(count, pool.length);
+      sessionQuestions = shuffle(pool).slice(0, finalCount).map(prepareQuestion);
+      currentIndex = 0;
+      userAnswers = new Array(sessionQuestions.length).fill(null);
+      sessionMode = topic === "all" ? `Evaluasi (${finalCount} Soal)` : `Evaluasi ${topic.toUpperCase()} (${finalCount} Soal)`;
+      showQuizActive();
+    }
+
+    function startRetryWrongQuiz() {
+      if (state.wrongQuestionIds.length === 0) {
+        alert("Tidak ada soal salah yang tersimpan saat ini.");
+        return;
+      }
+      const pool = QUESTION_BANK.filter(q => state.wrongQuestionIds.includes(q.id));
+      sessionQuestions = shuffle(pool).map(prepareQuestion);
+      currentIndex = 0;
+      userAnswers = new Array(sessionQuestions.length).fill(null);
+      sessionMode = `Ulang Soal Salah (${pool.length} Soal)`;
+      goTab("kuis");
+      showQuizActive();
+    }
+
+    function retrySessionWrong() {
+      if (lastSessionWrong.length === 0) return;
+      const pool = QUESTION_BANK.filter(q => lastSessionWrong.includes(q.id));
+      sessionQuestions = shuffle(pool).map(prepareQuestion);
+      currentIndex = 0;
+      userAnswers = new Array(sessionQuestions.length).fill(null);
+      sessionMode = `Ulang Soal Salah (${pool.length} Soal)`;
+      showQuizActive();
+    }
+
+    function showQuizActive() {
+      document.getElementById("quizSetup").style.display = "none";
+      document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quizActive").style.display = "block";
+      document.getElementById("quizModeLabel").textContent = sessionMode;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+      document.getElementById("quizProgressLabel").textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      document.getElementById("quizProgressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = `${currentIndex + 1}. ${q.q}`;
+
+      const labels = ["A", "B", "C", "D"];
+      document.getElementById("quizOptionsWrap").innerHTML = q.options.map((opt, idx) => `
+        <button class="quiz-option ${userAnswers[currentIndex] === idx ? 'selected' : ''}" onclick="selectAnswer(${idx})">
+          <strong>${labels[idx]}.</strong> ${escapeHtml(opt.text)}
+        </button>
+      `).join("");
+
+      document.getElementById("btnPrevQ").disabled = currentIndex === 0;
+      const isLast = currentIndex === total - 1;
+      document.getElementById("btnNextQ").style.display = isLast ? "none" : "inline-flex";
+      document.getElementById("btnFinishQ").style.display = isLast ? "inline-flex" : "none";
+    }
+
+    function selectAnswer(idx) {
+      userAnswers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < sessionQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    }
+
+    function finishQuiz() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0 && !confirm(`Masih ada ${unanswered} soal yang belum dijawab. Tetap selesaikan evaluasi?`)) {
+        return;
+      }
+
+      let correct = 0;
+      lastSessionWrong = [];
+      const wrongSet = new Set(state.wrongQuestionIds);
+      const reviewHtml = [];
+
+      sessionQuestions.forEach((q, i) => {
+        const chosenIdx = userAnswers[i];
+        const isCorrect = chosenIdx !== null && q.options[chosenIdx].isCorrect;
+        const correctOpt = q.options.find(o => o.isCorrect);
+        const chosenText = chosenIdx !== null ? q.options[chosenIdx].text : "(Tidak dijawab)";
+
+        if (isCorrect) {
+          correct++;
+          wrongSet.delete(q.id);
+        } else {
+          lastSessionWrong.push(q.id);
+          wrongSet.add(q.id);
+        }
+
+        reviewHtml.push(`
+          <div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
+            <p style="margin-bottom:0.4rem;"><strong>${i + 1}. ${escapeHtml(q.q)}</strong></p>
+            <p style="font-size:0.9rem; margin-bottom:0.2rem;">Jawaban Anda: <strong>${escapeHtml(chosenText)}</strong> ${isCorrect ? '✓' : '✗'}</p>
+            ${!isCorrect ? `<p style="font-size:0.9rem; margin-bottom:0.2rem;">Jawaban Benar: <strong>${escapeHtml(correctOpt.text)}</strong></p>` : ''}
+            <p style="font-size:0.88rem; color:#334155; margin-top:0.35rem; margin-bottom:0;"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>
+          </div>
+        `);
+      });
+
+      const total = sessionQuestions.length;
+      const score = Math.round((correct / total) * 100);
+      const grade = score >= 85 ? "Sangat Baik" : score >= 75 ? "Baik" : score >= 60 ? "Cukup" : "Perlu Latihan";
+
+      state.wrongQuestionIds = Array.from(wrongSet);
+      state.quizHistory.unshift({
+        date: new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }),
+        mode: sessionMode,
+        correct,
+        total,
+        score
+      });
+      if (state.quizHistory.length > 20) state.quizHistory.pop();
+      saveState();
+
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = total - correct;
+      document.getElementById("resGrade").textContent = grade;
+      document.getElementById("reviewContainer").innerHTML = reviewHtml.join("");
+
+      const btnRetryCurr = document.getElementById("btnRetryCurrentWrong");
+      btnRetryCurr.style.display = lastSessionWrong.length > 0 ? "inline-flex" : "none";
+      btnRetryCurr.textContent = `Ulangi Soal yang Salah (${lastSessionWrong.length})`;
+
+      document.getElementById("quizActive").style.display = "none";
+      document.getElementById("quizResult").style.display = "block";
+      updateWrongButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuizUI() {
+      document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quizActive").style.display = "none";
+      document.getElementById("quizSetup").style.display = "block";
+      updateWrongButtons();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Init
+    loadState();
+    renderDashboard();
+    renderMaterials();
+  </script>
+</body>
+</html>
